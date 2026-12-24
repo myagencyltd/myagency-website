@@ -3,13 +3,29 @@
    Loaded after style.css; uses the same design tokens.
    =========================================================== */
 
-/* ---------- Home: client strip ---------- */
+/* ---------- Home: client logos, flowing to the right ---------- */
 .clients { border-top: 1px solid var(--line); padding: 28px 0; }
-.clients__inner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 48px; }
-.clients__label { font-size: 0.9rem; }
-.clients__list { display: flex; flex-wrap: wrap; gap: 10px 48px; list-style: none; margin: 0; padding: 0; }
-.clients__list a { font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
-.clients__list a:hover { color: var(--green); }
+.clients__inner { display: flex; align-items: center; gap: 48px; }
+.clients__label { font-size: 0.9rem; flex: none; margin: 0; }
+.clients__strip { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+/* the list holds the same logos eight times; moving it by half its width loops without a jump */
+.clients__list { display: flex; align-items: center; width: max-content; list-style: none; margin: 0; padding: 0; animation: clientsFlow 48s linear infinite; }
+.clients__list li { flex: none; padding-right: 72px; }
+.clients__list a { display: block; }
+.clients__list img { display: block; width: auto; max-width: none; height: 52px; }
+.clients__list .logo--fms-farms { height: 33px; }
+.clients__list .logo--ule-homes { height: 60px; border-radius: 6px; }
+.clients__strip:hover .clients__list, .clients__strip:focus-within .clients__list { animation-play-state: paused; }
+@keyframes clientsFlow { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (max-width: 700px) {
+  .clients__inner { flex-direction: column; align-items: stretch; gap: 18px; }
+  .clients__strip { flex: none; }
+  .clients__list li { padding-right: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clients__list { animation: none; width: auto; flex-wrap: wrap; gap: 20px 0; }
+  .clients__list .is-copy { display: none; }
+}
 
 @media (min-width: 860px) {
   .split.split--text-first { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
