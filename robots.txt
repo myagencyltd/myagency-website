@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://myagencyltd.com/sitemap.xml
