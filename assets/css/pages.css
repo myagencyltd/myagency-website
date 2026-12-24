@@ -112,3 +112,146 @@
 /* ---------- Layout fixes ---------- */
 body { overflow-x: clip; }
 .cta-banner { padding-left: var(--pad); padding-right: var(--pad); }
+
+/* ===========================================================
+   Floating icons, larger feature images, case cards
+   Brand colours: green #2E7D32, blue #1565C0, gold #D4AF37
+   =========================================================== */
+.is-green { --c: #2E7D32; --on: #FFFFFF; }
+.is-blue  { --c: #1565C0; --on: #FFFFFF; }
+.is-gold  { --c: #D4AF37; --on: #14181A; }
+
+.fi {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--c);
+  color: var(--on);
+  animation: fiFloat 5.5s ease-in-out infinite;
+}
+.fi svg {
+  width: 50%;
+  height: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@keyframes fiFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* ---------- Home: Who we are / Brand mission ---------- */
+.split.split--feature { gap: 56px; align-items: center; }
+.feature-media { position: relative; }
+@media (min-width: 860px) {
+  .split.split--feature { --bleed: clamp(0px, calc((100vw - 1240px) / 2), 110px); }
+  .split--media-left  { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+  .split--media-right { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .split--media-left  .feature-media { margin-left: calc(-1 * var(--bleed)); }
+  .split--media-right .feature-media { margin-right: calc(-1 * var(--bleed)); }
+}
+.feature-media .fi {
+  position: absolute;
+  z-index: 3;
+  box-shadow: 0 8px 20px rgba(20, 24, 26, .18);
+}
+.fi--a { top: -26px; left: 9%; }
+.fi--b { top: 14%; right: -20px; animation-duration: 6.5s; animation-delay: -2s; }
+.fi--c { bottom: -26px; right: 16%; animation-duration: 6s; animation-delay: -3.5s; }
+.fi--d { bottom: 12%; left: -20px; animation-duration: 7s; animation-delay: -1s; }
+@media (max-width: 640px) {
+  .feature-media .fi { width: 48px; height: 48px; }
+  .fi--a { top: -20px; }
+  .fi--b { right: -12px; }
+  .fi--c { bottom: -20px; }
+  .fi--d { left: -12px; }
+}
+
+/* ---------- Home: What we do ---------- */
+.cues--services .row { align-items: center; }
+.row__lead { display: flex; align-items: center; gap: 22px; }
+.cues--services .row:nth-child(2) .fi { animation-delay: -1s; }
+.cues--services .row:nth-child(3) .fi { animation-delay: -2s; }
+.cues--services .row:nth-child(4) .fi { animation-delay: -3s; }
+.cues--services .row:nth-child(5) .fi { animation-delay: -4s; }
+.cues--services .row:nth-child(6) .fi { animation-delay: -5s; }
+
+/* ---------- Work hero: animated briefcase ---------- */
+.work-art svg { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; overflow: visible; }
+.work-art .wa-orbit {
+  fill: none; stroke: #B9C4B9; stroke-width: 2; stroke-dasharray: 4 12; stroke-linecap: round;
+  transform-box: fill-box; transform-origin: center;
+  animation: waSpin 60s linear infinite;
+}
+.work-art .wa-case { animation: waBob 6s ease-in-out infinite; }
+.work-art .wa-handle { fill: none; stroke: #1565C0; stroke-width: 14; stroke-linejoin: round; }
+.work-art .wa-body { fill: #2E7D32; }
+.work-art .wa-flap { fill: #1B5E20; }
+.work-art .wa-clasp { fill: #D4AF37; }
+.work-art .wa-check {
+  fill: none; stroke: #fff; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 90;
+  animation: waCheck 6s ease-in-out infinite;
+}
+.work-art .wa-node {
+  transform-box: fill-box; transform-origin: center;
+  animation: waBob 5s ease-in-out infinite;
+}
+.work-art .wa-node--2 { animation-duration: 6s; animation-delay: -1.5s; }
+.work-art .wa-node--3 { animation-duration: 5.5s; animation-delay: -3s; }
+.work-art .wa-node--4 { animation-duration: 6.5s; animation-delay: -4s; }
+.work-art .wa-node circle.wa-bg { fill: var(--c); }
+.work-art .wa-glyph {
+  fill: none; stroke: var(--on); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+@keyframes waSpin { to { transform: rotate(360deg); } }
+@keyframes waBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes waCheck {
+  0%        { stroke-dashoffset: 90; }
+  18%, 88%  { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* ---------- Work: solid brand-colour cards ---------- */
+.case-list--solid { display: grid; gap: 20px; }
+.case-list--solid .case,
+.case-list--solid .case:last-child {
+  padding: clamp(26px, 3.4vw, 40px);
+  border: 0;
+  border-radius: 8px;
+  background: var(--c);
+  color: var(--on);
+  transition: transform .35s ease;
+}
+.case-list--solid .case:nth-child(3n+1) { --c: #2E7D32; --on: #FFFFFF; }
+.case-list--solid .case:nth-child(3n+2) { --c: #1565C0; --on: #FFFFFF; }
+.case-list--solid .case:nth-child(3n)   { --c: #D4AF37; --on: #14181A; }
+.case-list--solid .case__tag,
+.case-list--solid .case p,
+.case-list--solid .case__link { color: var(--on); }
+.case-list--solid .case__link { text-decoration: underline; text-underline-offset: 4px; }
+.case-list--solid .case__link:focus-visible { outline-color: var(--on); }
+.case__arrow { display: inline-block; margin-left: 4px; animation: caseArrow 2.4s ease-in-out infinite; }
+@keyframes caseArrow { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+@media (hover: hover) { .case-list--solid .case:hover { transform: translateY(-4px); } }
+
+/* cards glide in from alternating sides; hidden only once the script has run */
+.case-list--solid.is-ready .case:not(.is-in) { opacity: 0; }
+.case-list--solid .case.is-in { animation: caseIn .8s cubic-bezier(.22, 1, .36, 1) backwards; }
+.case-list--solid .case:nth-child(odd)  { --from: -36px; }
+.case-list--solid .case:nth-child(even) { --from: 36px; }
+@keyframes caseIn {
+  from { opacity: 0; transform: translateX(var(--from)); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fi, .case__arrow, .work-art .wa-orbit, .work-art .wa-case, .work-art .wa-check,
+  .work-art .wa-node, .case-list--solid .case.is-in { animation: none; }
+  .case-list--solid .case:hover { transform: none; }
+}
