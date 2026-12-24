@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/pages.css?v=2">
 </head>
 <body>
 
@@ -22,7 +22,6 @@
     <li><a href="work.html" aria-current="page">Work</a></li>
         <li><a href="team.html">Team</a></li>
     <li><a href="blog.html">Blog</a></li>
-    <li><a href="webinar.html">Webinars</a></li>
     <li><a href="contact.html">Contact</a></li>
   </ul>
   <a href="contact.html" class="btn btn--ghost nav__cta">Start a project</a>
@@ -36,7 +35,6 @@
   <a href="work.html">Work</a>
     <a href="team.html">Team</a>
   <a href="blog.html">Blog</a>
-  <a href="webinar.html">Webinars</a>
   <a href="contact.html">Contact</a>
 </div>
 
@@ -46,19 +44,42 @@
     <h1>Brands We’ve Helped Grow</h1>
     <p class="lede">A cross-section of the strategy, campaign, and content work behind our client engagements across real estate, education, agriculture, and professional services.</p>
   </div>
-  <div class="photo photo--tall">
-    <img src="assets/img/work-hero.jpg" alt="A campaign launch represented as liftoff — momentum behind client work">
+  <div class="work-art" aria-hidden="true">
+    <svg viewBox="0 0 420 380">
+      <circle class="wa-orbit" cx="210" cy="190" r="158"/>
+
+      <g class="wa-case">
+        <path class="wa-handle" d="M168 128 V104 Q168 92 180 92 H240 Q252 92 252 104 V128"/>
+        <rect class="wa-body" x="104" y="124" width="212" height="152" rx="16"/>
+        <path class="wa-flap" d="M120 124 H300 Q316 124 316 140 V176 Q210 212 104 176 V140 Q104 124 120 124 Z"/>
+        <rect class="wa-clasp" x="194" y="178" width="32" height="26" rx="5"/>
+        <path class="wa-check" d="M184 236 L202 254 L238 220"/>
+      </g>
+
+      <g transform="translate(78 78)"><g class="wa-node wa-node--1 is-gold">
+        <circle class="wa-bg" r="32"/><g class="wa-glyph" transform="translate(-16 -16) scale(1.333)"><path d="M3 21 H21"/><path d="M6 17 V13"/><path d="M12 17 V9"/><path d="M18 17 V4"/></g>
+      </g></g>
+      <g transform="translate(346 82)"><g class="wa-node wa-node--2 is-green">
+        <circle class="wa-bg" r="32"/><g class="wa-glyph" transform="translate(-16 -16) scale(1.333)"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></g>
+      </g></g>
+      <g transform="translate(352 296)"><g class="wa-node wa-node--3 is-gold">
+        <circle class="wa-bg" r="32"/><g class="wa-glyph" transform="translate(-16 -16) scale(1.333)"><path d="M3 9 V15 H7 L16 20 V4 L7 9 Z"/><path d="M19.5 9 Q21.5 12 19.5 15"/></g>
+      </g></g>
+      <g transform="translate(72 300)"><g class="wa-node wa-node--4 is-blue">
+        <circle class="wa-bg" r="32"/><g class="wa-glyph" transform="translate(-16 -16) scale(1.333)"><path d="M3 4 H21 V16 H11 L6 21 V16 H3 Z"/><path d="M8 10 H16"/></g>
+      </g></g>
+    </svg>
   </div>
 </header>
 
 <section class="section" style="border-top:none;">
-  <div class="wrap case-list">
+  <div class="wrap"><div class="case-list case-list--solid">
     <div class="case">
       <span class="case__tag">Real Estate · Lead Generation</span>
       <div>
         <h2 class="case__title">RPDC Limited</h2>
         <p>Two years of digital marketing for a property developer, annual strategy presentations, paid social and search campaigns, and recurring performance reporting tied to the sales pipeline.</p>
-        <a class="case__link" href="case-rpdc-limited.html">Read the RPDC case study &rarr;</a>
+        <a class="case__link" href="case-rpdc-limited.html">Read the RPDC case study <span class="case__arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
     <div class="case">
@@ -66,7 +87,7 @@
       <div>
         <h2 class="case__title">Ule Homes</h2>
         <p>Full-funnel marketing support, social media captions across platforms, a lead generation and conversion flow with a complete copy pack, seasonal campaign creative and Meta Ads performance reporting.</p>
-        <a class="case__link" href="case-ule-homes.html">Read the Ule Homes case study &rarr;</a>
+        <a class="case__link" href="case-ule-homes.html">Read the Ule Homes case study <span class="case__arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
     <div class="case">
@@ -74,7 +95,7 @@
       <div>
         <h2 class="case__title">FMS Farms Ltd</h2>
         <p>Consistent social media marketing that builds awareness and positions FMS Farms as a thought leader in the agricultural sector.</p>
-        <a class="case__link" href="case-fms-farms.html">Read the FMS Farms case study &rarr;</a>
+        <a class="case__link" href="case-fms-farms.html">Read the FMS Farms case study <span class="case__arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
     <div class="case">
@@ -82,7 +103,7 @@
       <div>
         <h2 class="case__title">Portlanders Services Limited</h2>
         <p>LinkedIn presence setup and brand banner design that give a services-led business a consistent, professional footprint online.</p>
-        <a class="case__link" href="case-portlanders.html">Read the Portlanders case study &rarr;</a>
+        <a class="case__link" href="case-portlanders.html">Read the Portlanders case study <span class="case__arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
     <div class="case">
@@ -92,7 +113,7 @@
         <p>A full digital marketing strategy for a new fashion EdTech brand, an 18-slide plan with a three-month roadmap covering positioning, channels, and budget allocation.</p>
       </div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="section--dark">
@@ -103,6 +124,20 @@
   </div>
 </section>
 
+<script>
+(function () {
+  var list = document.querySelector('.case-list--solid');
+  if (!list || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  list.classList.add('is-ready');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  list.querySelectorAll('.case').forEach(function (c) { io.observe(c); });
+})();
+</script>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer__grid">
@@ -117,7 +152,6 @@
         <a href="work.html">Work</a>
                 <a href="team.html">Team</a>
         <a href="blog.html">Blog</a>
-        <a href="webinar.html">Webinars</a>
         <a href="contact.html">Contact</a>
       </div>
       <div class="footer__col">
