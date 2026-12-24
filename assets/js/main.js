@@ -16,11 +16,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // mobile menu
   if (toggle && menu) {
-    toggle.addEventListener("click", () => menu.classList.add("is-open"));
-    closeBtn.addEventListener("click", () => menu.classList.remove("is-open"));
-    menu.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => menu.classList.remove("is-open"))
-    );
+    const setOpen = (open) => {
+      menu.classList.toggle("is-open", open);
+      toggle.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open);
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.style.overflow = open ? "hidden" : "";
+    };
+    toggle.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
   }
 
   // hero line-draw animation — the one orchestrated moment
