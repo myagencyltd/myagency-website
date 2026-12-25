@@ -356,3 +356,45 @@ body { overflow-x: clip; }
   .team-grid--color .team-card.is-in::before, .team-grid--color .team-card.is-in > * { animation: none; }
   .team-grid--color .team-card:hover { transform: none; }
 }
+
+/* ---------- Services: solid brand-colour cards ---------- */
+.services-list--solid { display: grid; gap: 20px; }
+.services-list--solid .row,
+.services-list--solid .row:last-child {
+  border: 0; border-radius: 8px;
+  padding: clamp(26px, 3.4vw, 40px);
+  color: var(--on);
+  transition: transform .35s ease;
+}
+.services-list--solid .row:nth-child(3n+1) { --c: #2E7D32; --on: #FFFFFF; --icon: #D4AF37; --icon-on: #14181A; }
+.services-list--solid .row:nth-child(3n+2) { --c: #1565C0; --on: #FFFFFF; --icon: #D4AF37; --icon-on: #14181A; }
+.services-list--solid .row:nth-child(3n)   { --c: #D4AF37; --on: #14181A; --icon: #1565C0; --icon-on: #FFFFFF; }
+.services-list--solid .row:nth-child(odd)  { --side: left; }
+.services-list--solid .row:nth-child(even) { --side: right; }
+.services-list--solid .row::before { background: var(--c); border-radius: 8px; transform: none; transform-origin: var(--side); transition: none; }
+.services-list--solid .row::after { display: none; }
+.services-list--solid .row .row__index,
+.services-list--solid .row .row__title,
+.services-list--solid .row .row__desc,
+.services-list--solid .row .row__meta { color: var(--on); }
+.services-list--solid .fi { background: var(--icon); color: var(--icon-on); }
+.services-list--solid .btn { background: #FFFFFF; border-color: #FFFFFF; color: #14181A; }
+.services-list--solid .btn:hover { background: #14181A; border-color: #14181A; color: #FFFFFF; }
+.services-list--solid .btn:focus-visible { outline: 3px solid var(--on); outline-offset: 3px; }
+.services-list--solid .row:hover > div,
+.services-list--solid .row:focus-within > div { transform: none; }
+@media (hover: hover) { .services-list--solid .row:hover { transform: translateY(-4px); } }
+
+/* hidden only once the script has run, so the cards always show without it */
+.services-list--solid.is-ready .row:not(.is-in)::before { transform: scaleX(0); }
+.services-list--solid.is-ready .row:not(.is-in) > * { opacity: 0; }
+.services-list--solid .row.is-in::before { animation: svcWipe .8s cubic-bezier(.22, 1, .36, 1) var(--wait, 0s) backwards; }
+.services-list--solid .row.is-in > * { animation: svcText .6s ease calc(var(--wait, 0s) + .35s) backwards; }
+.services-list--solid .row.is-in > :nth-child(2) { animation-delay: calc(var(--wait, 0s) + .43s); }
+.services-list--solid .row.is-in > :nth-child(3) { animation-delay: calc(var(--wait, 0s) + .51s); }
+@keyframes svcWipe { from { transform: scaleX(0); } }
+@keyframes svcText { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) {
+  .services-list--solid .row.is-in::before, .services-list--solid .row.is-in > * { animation: none; }
+  .services-list--solid .row:hover { transform: none; }
+}
