@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/pages.css?v=5">
+<link rel="stylesheet" href="assets/css/pages.css?v=7">
 <link rel="canonical" href="https://myagencyltd.com/services.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="My Agency Ltd">
@@ -121,7 +121,7 @@
 </header>
 
 <section class="section">
-  <div class="wrap row-list services-list" style="margin-top:0;">
+  <div class="wrap row-list services-list services-list--solid" style="margin-top:0;">
     <div class="row" style="--i:0">
       <div class="row__lead"><span class="row__index">01</span><span class="fi is-green" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span></div>
       <div>
@@ -290,24 +290,21 @@
 
 <script src="assets/js/main.js"></script>
   <script>
-(function () {
-  var list = document.querySelector('.services-list');
-  if (!list) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (!('IntersectionObserver' in window)) return;
-
-  list.classList.add('reveal-ready');
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        list.classList.add('is-visible');
-        io.unobserve(list);
-      }
-    });
-  }, { threshold: 0.15 });
-  io.observe(list);
-})();
-</script>
+  // service cards: each card's colour wipes in when the card scrolls into view
+  (function () {
+    var list = document.querySelector(".services-list--solid");
+    if (!list || !("IntersectionObserver" in window)) return;
+    list.classList.add("is-ready");
+    var seen = new IntersectionObserver(function (entries) {
+      entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
+        e.target.style.setProperty("--wait", i * 0.15 + "s");
+        e.target.classList.add("is-in");
+        seen.unobserve(e.target);
+      });
+    }, { threshold: 0.2 });
+    list.querySelectorAll(".row").forEach(function (c) { seen.observe(c); });
+  })();
+  </script>
   <script>
 (function () {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
