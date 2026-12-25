@@ -1,12 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KTFPRR2H"></script>
+<!-- Google tag: loads only after the visitor accepts cookies (assets/js/consent.js) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+  function loadAnalytics(){
+    if (window.analyticsLoaded) return;
+    window.analyticsLoaded = true;
+    gtag('consent', 'update', {analytics_storage: 'granted'});
+    gtag('js', new Date());
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KTFPRR2H';
+    document.head.appendChild(s);
+  }
+  try {
+    var c = (localStorage.getItem('cookie-choice') || '').split(':');
+    if (c[0] === 'accepted' && Date.now() - c[1] < 31536000000) loadAnalytics();
+  } catch (e) {}
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/pages.css?v=5">
+<link rel="stylesheet" href="assets/css/pages.css?v=8">
 <link rel="canonical" href="https://myagencyltd.com/privacy.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="My Agency Ltd">
@@ -69,23 +82,23 @@
       <h3>When you contact us</h3>
       <p>Our contact form opens your own email app with your message filled in. When you send that email, we receive your name, company, email address and message. If you call us or message us on WhatsApp, we receive your phone number and what you tell us. If you apply to join our team, we receive the details you include in your application.</p>
       <h3>When you visit the website</h3>
-      <p>We use Google Analytics to understand how people use the site. It collects:</p>
+      <p>If you accept cookies, we use Google Analytics to understand how people use the site. It collects:</p>
       <ul>
         <li>the pages you view, how far you scroll, and the links, downloads and videos you use</li>
         <li>whether you start or submit a form</li>
         <li>your type of device and browser, your approximate location, and the site or search that brought you here</li>
       </ul>
-      <p>If you type an email address, phone number or postal address into a form on this site, Google Analytics may also detect it and send it to Google in a scrambled (hashed) form, which Google can use to recognise repeat visits.</p>
+      <p>If you have accepted cookies and you type an email address, phone number or postal address into a form on this site, Google Analytics may also detect it and send it to Google in a scrambled (hashed) form, which Google can use to recognise repeat visits.</p>
       <p>Please don't send us sensitive information, such as health details or bank passwords, through this website or by email.</p>
 
       <h2>Cookies</h2>
-      <p>Google Analytics places two cookies on your device, named <strong>_ga</strong> and <strong>_ga_RVFWZSVK4Z</strong>. They help it tell one visitor from another and last for up to two years. We don't use advertising cookies on this site.</p>
-      <p>You can delete or block cookies in your browser settings, or install <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener" style="text-decoration:underline;">Google's Analytics opt-out add-on</a>. The website works the same without them.</p>
+      <p>We ask before using any analytics cookies. If you accept, Google Analytics places two cookies on your device, named <strong>_ga</strong> and <strong>_ga_RVFWZSVK4Z</strong>. They help it tell one visitor from another and last for up to two years. We don't use advertising cookies on this site.</p>
+      <p>You can change your choice at any time with the "Cookie settings" link at the bottom of every page. We remember your choice on your device for 12 months. You can also delete or block cookies in your browser settings, or install <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener" style="text-decoration:underline;">Google's Analytics opt-out add-on</a>. The website works the same without them.</p>
 
       <h2>Why we use your information</h2>
       <ul>
         <li><strong>To reply to you and work with you.</strong> We use your contact details to answer your enquiry, prepare a proposal, deliver our services or consider your application.</li>
-        <li><strong>To improve the website.</strong> We have a legitimate interest in knowing which pages are useful and where visitors come from.</li>
+        <li><strong>To improve the website.</strong> With your permission, we look at which pages are useful and where visitors come from.</li>
         <li><strong>To meet our legal duties,</strong> such as keeping business and tax records.</li>
       </ul>
       <p>We don't sell your personal information.</p>
@@ -150,7 +163,7 @@
     </div>
     <div class="footer__bottom">
       <span>&copy; 2026 My Agency Ltd. All rights reserved.</span>
-      <a href="privacy.html" style="color:inherit; text-decoration:underline;">Privacy policy</a>
+      <span class="footer__legal"><a href="privacy.html" style="color:inherit; text-decoration:underline;">Privacy policy</a> <button type="button" class="cookie-settings" hidden>Cookie settings</button></span>
       <span>This is your agency.</span>
     </div>
   </div>
@@ -202,5 +215,6 @@
   onScroll();
 })();
 </script>
+<script src="assets/js/consent.js"></script>
 </body>
 </html>
