@@ -311,3 +311,48 @@ body { overflow-x: clip; }
 .footer__social a:hover { background: #fff; color: var(--green-dark); }
 .footer__social a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .footer__social svg { width: 20px; height: 20px; }
+
+/* ---------- Team: brand-colour cards, role icons ---------- */
+/* 4, 2 or 1 columns: with three rotating colours, touching cards never match */
+.team-grid--color { grid-template-columns: minmax(0, 1fr); gap: 44px 20px; }
+@media (min-width: 600px)  { .team-grid--color { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1080px) { .team-grid--color { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.team-grid--color .team-card {
+  position: relative; isolation: isolate;
+  padding: 18px 18px 26px;
+  color: var(--on);
+  transition: transform .35s ease;
+}
+.team-grid--color .team-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border-radius: 8px; background: var(--c);
+  transform-origin: bottom;
+}
+.team-grid--color .team-card:nth-child(3n+1) { --c: #2E7D32; --on: #FFFFFF; --icon: #D4AF37; --icon-on: #14181A; }
+.team-grid--color .team-card:nth-child(3n+2) { --c: #1565C0; --on: #FFFFFF; --icon: #D4AF37; --icon-on: #14181A; }
+.team-grid--color .team-card:nth-child(3n)   { --c: #D4AF37; --on: #14181A; --icon: #1565C0; --icon-on: #FFFFFF; }
+.team-grid--color .role, .team-grid--color .bio { color: var(--on); }
+.team-grid--color .photo { border: 0; border-radius: 4px; }
+.team-card__media { position: relative; }
+.team-card__media .fi {
+  position: absolute; z-index: 3; top: -34px; right: -6px;
+  width: 56px; height: 56px;
+  background: var(--icon); color: var(--icon-on);
+  box-shadow: 0 8px 20px rgba(20, 24, 26, .18);
+}
+.team-card:nth-child(2n) .fi { animation-duration: 6.5s; animation-delay: -2s; }
+.team-card:nth-child(3n) .fi { animation-duration: 6s; animation-delay: -3.5s; }
+.team-card:nth-child(4n) .fi { animation-duration: 7s; animation-delay: -1s; }
+@media (hover: hover) { .team-grid--color .team-card:hover { transform: translateY(-6px); } }
+
+/* hidden only once the script has run, so the cards always show without it */
+.team-grid--color.is-ready .team-card:not(.is-in)::before { transform: scaleY(0); }
+.team-grid--color.is-ready .team-card:not(.is-in) > * { opacity: 0; }
+.team-grid--color .team-card.is-in::before { animation: teamFill .7s cubic-bezier(.22, 1, .36, 1) var(--wait, 0s) backwards; }
+.team-grid--color .team-card.is-in > * { animation: teamRise .6s ease calc(var(--wait, 0s) + .3s) backwards; }
+@keyframes teamFill { from { transform: scaleY(0); } }
+@keyframes teamRise { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) {
+  .team-grid--color .team-card.is-in::before, .team-grid--color .team-card.is-in > * { animation: none; }
+  .team-grid--color .team-card:hover { transform: none; }
+}
