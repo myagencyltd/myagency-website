@@ -35,7 +35,7 @@
     bar.className = "cookie-bar";
     bar.setAttribute("aria-label", "Cookie notice");
     bar.innerHTML =
-      '<p>We\'d like to use Google Analytics cookies to see how people use this site. They\'re only used if you accept. <a href="privacy.html">Read our privacy policy</a></p>' +
+      '<p>We\'d like to use Google Analytics cookies to see how people use this site. They\'re only used if you accept. <a href="/privacy.html">Read our privacy policy</a></p>' +
       '<div class="cookie-bar__actions"><button type="button" data-choice="declined">Decline</button><button type="button" data-choice="accepted">Accept</button></div>';
     bar.addEventListener("click", function (e) {
       var value = e.target.getAttribute("data-choice");
