@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag: loads only after the visitor accepts cookies (assets/js/consent.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+  function loadAnalytics(){
+    if (window.analyticsLoaded) return;
+    window.analyticsLoaded = true;
+    gtag('consent', 'update', {analytics_storage: 'granted'});
+    gtag('js', new Date());
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KTFPRR2H';
+    document.head.appendChild(s);
+  }
+  try {
+    var c = (localStorage.getItem('cookie-choice') || '').split(':');
+    if (c[0] === 'accepted' && Date.now() - c[1] < 31536000000) loadAnalytics();
+  } catch (e) {}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page.title | escape }} | My Agency Ltd</title>
+<meta name="description" content="{{ page.description | strip_newlines | escape }}">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/pages.css?v=10">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{% if page.image %}{% capture share %}{{ site.url }}{{ page.image }}{% endcapture %}{% else %}{% capture share %}{{ site.url }}/assets/img/share.jpg{% endcapture %}{% endif %}
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="My Agency Ltd">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | strip_newlines | escape }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ share }}">
+<meta property="article:published_time" content="{{ page.date | date: '%Y-%m-%d' }}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"image":{{ share | jsonify }},"datePublished":"{{ page.date | date: '%Y-%m-%d' }}","author":{"@type":{% if page.author == "My Agency Ltd" %}"Organization"{% else %}"Person"{% endif %},"name":{{ page.author | jsonify }}},"publisher":{"@type":"Organization","name":"My Agency Ltd","url":"{{ site.url }}/"},"mainEntityOfPage":"{{ site.url }}{{ page.url }}"}
+</script>
+</head>
+<body class="tight">
+
+<nav class="nav">
+  <a href="/index.html" class="nav__logo"><img src="/assets/img/logo-main.png" alt="My Agency Ltd"></a>
+  <ul class="nav__links">
+    <li><a href="/index.html">Home</a></li>
+    <li><a href="/services.html">Services</a></li>
+    <li><a href="/work.html">Work</a></li>
+        <li><a href="/team.html">Team</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <a href="/contact.html" class="btn btn--ghost nav__cta">Start a project</a>
+  <button class="nav__toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu">
+  <button class="mobile-menu__close" aria-label="Close menu">&times;</button>
+  <a href="/index.html">Home</a>
+  <a href="/services.html">Services</a>
+  <a href="/work.html">Work</a>
+    <a href="/team.html">Team</a>
+  <a href="/contact.html">Contact</a>
+</div>
+
+<article class="article">
+  <header class="page-hero wrap article__head">
+    <p><a href="/blog.html" class="text-link">&larr; All articles</a></p>
+    <h1>{{ page.title | escape }}</h1>
+    {% assign words = content | strip_html | number_of_words %}{% assign mins = words | divided_by: 200 | floor | plus: 1 %}
+    <p class="article__meta">{{ page.category | escape }}. By {{ page.author | escape }}, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time>. {{ mins }} minute read.</p>
+  </header>
+  {% if page.image %}<div class="wrap"><img class="article__photo" src="{{ page.image }}" alt="{{ page.image_alt | escape }}"></div>{% endif %}
+  <div class="wrap"><div class="article__body">
+{{ content }}
+  </div></div>
+</article>
+
+{% assign shown = 0 %}{% for p in site.posts %}{% if p.url != page.url and shown < 2 %}{% if shown == 0 %}<section class="section"><div class="wrap"><h2>Keep reading</h2><div class="post-list">{% endif %}{% include post-card.html post=p %}{% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}{% if shown > 0 %}</div></div></section>{% endif %}
+
+<section class="section--dark">
+  <div class="wrap cta-banner">
+    <h2>Need help putting this into practice?</h2>
+    <a href="/contact.html" class="btn btn--ghost-light">Start a project</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a href="/index.html" class="footer__logo"><img src="/assets/img/logo-main-white.png" alt="My Agency Ltd"></a>
+        <p style="max-width: 32ch; color:#DCEBDC;">A creative and digital marketing agency helping SMEs, startups and organizations grow with purpose by engaging data-driven strategy.</p>
+        <div class="footer__social">
+          <a href="https://www.instagram.com/myagencyltd?dmpr=Y3JjcmJxand6MG5w" target="_blank" rel="noopener" aria-label="My Agency Ltd on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.linkedin.com/company/my-agency-ltd/" target="_blank" rel="noopener" aria-label="My Agency Ltd on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM7 8.48H3V21h4zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91z"/></svg></a>
+          <a href="https://www.facebook.com/share/1AEuAME7hz/" target="_blank" rel="noopener" aria-label="My Agency Ltd on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14C17.17 2.1 15.94 2 14.64 2 11.93 2 10 3.66 10 6.7v2.8H7v4h3V22h4z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Site</h4>
+        <a href="/index.html">Home</a>
+        <a href="/services.html">Services</a>
+        <a href="/work.html">Work</a>
+                <a href="/team.html">Team</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <a href="mailto:admin@myagencyltd.com">admin@myagencyltd.com</a>
+        <a href="tel:+2348066517754">+234 806 651 7754</a>
+        <p>Lagos, Nigeria</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2026 My Agency Ltd. All rights reserved.</span>
+      <span class="footer__legal"><a href="/privacy.html" style="color:inherit; text-decoration:underline;">Privacy policy</a> <button type="button" class="cookie-settings" hidden>Cookie settings</button></span>
+      <span>This is your agency.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+  <script>
+(function () {
+  var nav = document.querySelector('.nav');
+  var toggle = document.querySelector('.nav__toggle');
+  var menu = document.querySelector('.mobile-menu');
+  if (!toggle || !menu) return;
+
+  function setOpen(open) {
+    menu.classList.toggle('is-open', open);
+    toggle.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  /* capture phase: this handler runs first and stops any older
+     menu code from toggling a second time and cancelling it */
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.nav__toggle')) {
+      e.stopPropagation();
+      setOpen(!menu.classList.contains('is-open'));
+    } else if (e.target.closest('.mobile-menu__close')) {
+      e.stopPropagation();
+      setOpen(false);
+    } else if (e.target.closest('.mobile-menu a')) {
+      setOpen(false);
+    }
+  }, true);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setOpen(false);
+  });
+
+  window.addEventListener('resize', function () {
+    if (window.innerWidth >= 900) setOpen(false);
+  });
+
+  /* nav gets its background after scrolling */
+  function onScroll() {
+    if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 20);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+<script src="/assets/js/consent.js"></script>
+</body>
+</html>
