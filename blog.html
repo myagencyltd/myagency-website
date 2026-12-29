@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,10 +33,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/pages.css?v=8">
-<meta name="robots" content="noindex, follow">
+<link rel="stylesheet" href="assets/css/pages.css?v=10">
+{% if site.posts.size == 0 %}<meta name="robots" content="noindex, follow">{% else %}<link rel="canonical" href="https://myagencyltd.com/blog.html"><meta property="og:type" content="website"><meta property="og:title" content="Blog | My Agency Ltd"><meta property="og:url" content="https://myagencyltd.com/blog.html"><meta property="og:image" content="https://myagencyltd.com/assets/img/share.jpg">{% endif %}
 </head>
-<body>
+<body class="tight">
 
 <nav class="nav">
   <a href="index.html" class="nav__logo"><img src="assets/img/logo-main.png" alt="My Agency Ltd"></a>
@@ -75,35 +78,13 @@
 </header>
 
 <section class="section" style="border-top:none;">
-  <div class="wrap case-list">
-
-    <div class="case case--placeholder">
-      <span class="case__tag">Add a date, e.g. "Jan 2027"</span>
-      <div>
-        <h3>Add your first post title here</h3>
-        <p>Replace this with a short excerpt (1–2 sentences) of the post. Duplicate this whole block for each new post you publish.</p>
-      </div>
-    </div>
-
-    <div class="case case--placeholder">
-      <span class="case__tag">Add a date</span>
-      <div>
-        <h3>Second post title</h3>
-        <p>Short excerpt goes here.</p>
-      </div>
-    </div>
-
-    <div class="case case--placeholder">
-      <span class="case__tag">Add a date</span>
-      <div>
-        <h3>Third post title</h3>
-        <p>Short excerpt goes here.</p>
-      </div>
-    </div>
-
+  <div class="wrap">
+    {% if site.posts.size > 0 %}<div class="post-list">
+    {% for p in site.posts %}{% include post-card.html post=p %}
+    {% endfor %}</div>
+    {% else %}<p class="lede">Our first articles are on the way. Have a question in the meantime? <a href="contact.html" style="text-decoration:underline;">Ask us directly</a>.</p>{% endif %}
   </div>
 </section>
-
 <section class="section--dark">
   <div class="wrap cta-banner">
     <h2>Have a topic you want us to cover?</h2>

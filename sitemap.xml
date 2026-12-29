@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://myagencyltd.com/</loc><lastmod>2026-12-24</lastmod></url>
@@ -10,4 +13,6 @@
   <url><loc>https://myagencyltd.com/case-fms-farms.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://myagencyltd.com/case-portlanders.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://myagencyltd.com/privacy.html</loc><lastmod>2026-12-25</lastmod></url>
-</urlset>
+{% if site.posts.size > 0 %}  <url><loc>https://myagencyltd.com/blog.html</loc></url>
+{% for p in site.posts %}  <url><loc>{{ site.url }}{{ p.url }}</loc><lastmod>{{ p.date | date: '%Y-%m-%d' }}</lastmod></url>
+{% endfor %}{% endif %}</urlset>
