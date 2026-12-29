@@ -1,0 +1,53 @@
+# What the blog editor shows. Posts are saved as files in this website's GitHub repository.
+backend:
+  name: github
+  repo: myagencyltd/myagency-website
+  branch: main
+
+site_url: https://myagencyltd.com
+app_title: Blog editor
+logo_url: https://myagencyltd.com/assets/img/logo-main.png
+media_folder: /assets/img/blog
+public_folder: /assets/img/blog
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 80
+          width: 1600
+          height: 1600
+
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    description: Write and publish articles for myagencyltd.com
+    folder: /_posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "articles/{{slug}}/"
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string, hint: "Aim for 60 characters or fewer, using words people would search for." }
+      - { label: Short summary, name: description, widget: text, minlength: 40, maxlength: 170, hint: "One or two sentences. Shown on the blog page and in Google results." }
+      - { label: Main image, name: image, widget: image, required: false, hint: "A wide photo works best. It is made smaller for you." }
+      - { label: Describe the image, name: image_alt, widget: string, required: false, hint: "For people who can't see it, e.g. Two colleagues reviewing a campaign report." }
+      - label: Category
+        name: category
+        widget: select
+        default: Marketing strategy
+        options: [Marketing strategy, Paid ads, Social media, Content, Lead generation, Branding, Agency news]
+      - label: Written by
+        name: author
+        widget: select
+        default: My Agency Ltd
+        options: [My Agency Ltd, Ajijolajesu Toluwani, Fadodun Esther, Amao Precious, Blessing Emmanuel, Uthman Adesola, Sarafina Stephen, Agbaje Omotolani]
+      - { label: Date, name: date, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}" }
+      - { label: Show on the website, name: published, widget: boolean, default: true, hint: "Turn this off to keep the post as a draft." }
+      - { label: Article, name: body, widget: richtext }
