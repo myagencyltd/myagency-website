@@ -1,0 +1,10 @@
+# Settings for the blog builder (Jekyll, run automatically by GitHub Pages).
+title: My Agency Ltd
+url: https://myagencyltd.com
+timezone: Africa/Lagos
+permalink: /articles/:title/
+future: true
+exclude: [README.md]
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
