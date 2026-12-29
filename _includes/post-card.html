@@ -1,0 +1,9 @@
+<a class="post-card" href="{{ include.post.url }}">
+  {% if include.post.image %}<img src="{{ include.post.image }}" alt="" loading="lazy">{% endif %}
+  <div class="post-card__text">
+    <p class="post-card__meta">{{ include.post.category | escape }}, {{ include.post.date | date: '%-d %B %Y' }}</p>
+    <h3>{{ include.post.title | escape }}</h3>
+    <p>{{ include.post.description | escape }}</p>
+    <span class="post-card__more">Read the article</span>
+  </div>
+</a>
